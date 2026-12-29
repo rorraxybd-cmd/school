@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>rorraxy Model School &amp; College | Complete Official Back-Office Portal</title>
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1PD_g_agcbmm7bbJTHoOWss8YtQ17LNsb=s400">
+    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1qyOXxZ8s2cJMEo66NDE4BdoxiC4hy_sG">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-black: #030304;
+            --surface-soft: #09090d;
+            --card-soft: #0e0e14;
+            --graph-well: #050508;
+            --gold-gradient: linear-gradient(135deg, #b88a2e 0%, #fcf6ba 24%, #d4af37 50%, #fbf5b7 76%, #9f7218 100%);
+            --gold-bright: #fcf6ba;
+            --pink-accent: #ff2a85;
+            --emerald: #4ade80;
+            --amber: #fbbf24;
+            --text-white: #ffffff;
+            --text-muted: #b8b8c6;
+            --font-luxury: 'Cinzel', 'Hind Siliguri', serif;
+            --font-body: 'Poppins', 'Hind Siliguri', sans-serif;
+        }
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+            border: none !important; outline: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            width: 100%; max-width: 100%;
+            background: var(--bg-black); color: var(--text-white);
+            font-family: var(--font-body); overflow-x: hidden;
+            -webkit-font-smoothing: antialiased; scroll-behavior: smooth;
+        }
+        body { padding: 80px 0 98px 0; }
+        h1, h2, h3, h4 { font-family: var(--font-luxury); }
+
+        .gold-text {
+            background: var(--gold-gradient); background-size: 220% auto;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: var(--gold-bright);
+            animation: goldShimmer 4.4s linear infinite;
+        }
+        @keyframes goldShimmer { 0% { background-position: 0% center; } 100% { background-position: 220% center; } }
+        @keyframes softSweep { 0% { transform: translateX(-160%) skewX(-18deg); opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translateX(340%) skewX(-18deg); opacity: 0; } }
+        @keyframes cardGlide { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseDot { 0%, 100% { opacity: 0.45; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+        @keyframes popupDrain { 0% { width: 100%; } 100% { width: 0%; } }
+
+        /* TOP TRANSPARENT POPUP */
+        .lang-popup {
+            position: fixed; top: 14px; left: 0; right: 0; z-index: 99999;
+            display: flex; justify-content: center; padding: 0 14px; pointer-events: none;
+            transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+        }
+        .lang-popup.hidden { opacity: 0; transform: translateY(-22px); visibility: hidden; }
+        .lang-card {
+            pointer-events: auto; position: relative; overflow: hidden;
+            width: 100%; max-width: 430px; border-radius: 22px; padding: 16px 18px 14px;
+            text-align: center;
+            background: linear-gradient(155deg, rgba(28, 22, 11, 0.96) 0%, rgba(9, 9, 13, 0.97) 68%, rgba(18, 12, 22, 0.96) 100%);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.94), 0 0 26px rgba(212, 175, 55, 0.25);
+        }
+        .lang-card::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 28%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(252, 246, 186, 0.16), transparent);
+            animation: softSweep 3.8s ease-in-out infinite; pointer-events: none;
+        }
+        .lang-card h2 { font-size: 0.96rem; font-weight: 900; margin-bottom: 2px; }
+        .lang-card p { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 12px; }
+        .lang-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .lang-btn {
+            border-radius: 12px; padding: 9px 10px; font-family: var(--font-body);
+            font-size: 0.84rem; font-weight: 800; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center;
+            background: var(--gold-gradient); color: #030304;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+        }
+        .lang-btn.alt { background: var(--graph-well); color: var(--gold-bright); box-shadow: inset 0 2px 8px rgba(0,0,0,0.9); }
+        .lang-btn span { font-size: 0.62rem; font-weight: 600; opacity: 0.85; }
+        .popup-bar { width: 100%; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+        .popup-bar-fill { height: 100%; background: var(--gold-gradient); animation: popupDrain 6s linear forwards; }
+
+        /* TOP HEADER */
+        .top-bar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 10000;
+            background: rgba(5, 5, 8, 0.96); backdrop-filter: blur(14px);
+            padding: 10px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.88);
+        }
+        .top-inner { max-width: 1360px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .brand-link img { width: 34px; height: 34px; object-fit: contain; }
+        .brand-link strong { display: block; font-size: 0.92rem; font-weight: 800; }
+        .brand-link span { display: block; font-size: 0.64rem; color: var(--text-muted); }
+        .top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+        .lang-switch { display: inline-flex; background: var(--graph-well); border-radius: 99px; padding: 3px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.9); }
+        .lang-switch button { background: transparent; color: var(--text-muted); font-family: var(--font-body); font-size: 0.7rem; font-weight: 800; padding: 5px 11px; border-radius: 99px; cursor: pointer; }
+        .lang-switch button.active { background: var(--gold-gradient); color: #030304; }
+        .role-select { background: var(--graph-well); color: var(--gold-bright); font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; padding: 7px 12px; border-radius: 99px; cursor: pointer; box-shadow: inset 0 2px 8px rgba(0,0,0,0.9); }
+        .role-select option { background: #09090d; color: #fff; }
+        .live-pill { background: var(--graph-well); color: var(--emerald); font-size: 0.68rem; font-weight: 700; padding: 6px 11px; border-radius: 99px; display: inline-flex; align-items: center; gap: 6px; }
+        .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); animation: pulseDot 1.3s infinite; }
+
+        .wrap { max-width: 1360px; margin: 0 auto; padding: 0 14px; display: flex; flex-direction: column; gap: 18px; }
+
+        /* INSTITUTIONAL SUMMARY STRIP */
+        .meta-strip {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+            background: var(--surface-soft); border-radius: 18px; padding: 12px 14px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.8);
+        }
+        @media (max-width: 820px) { .meta-strip { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .meta-strip { grid-template-columns: 1fr; } }
+        .meta-item { background: var(--graph-well); border-radius: 12px; padding: 10px 12px; }
+        .meta-item small { display: block; font-size: 0.64rem; color: var(--text-muted); }
+        .meta-item strong { font-size: 0.8rem; color: var(--gold-bright); }
+
+        /* 8-MENU RIBBON */
+        .menu-nav { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; }
+        .menu-nav::-webkit-scrollbar { display: none; }
+        .menu-btn {
+            position: relative; overflow: hidden; flex-shrink: 0;
+            background: var(--surface-soft); color: var(--text-muted);
+            font-family: var(--font-body); font-size: 0.75rem; font-weight: 700;
+            padding: 10px 15px; border-radius: 14px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.75); transition: all 0.2s ease;
+        }
+        .menu-btn i { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .menu-btn.active { background: var(--gold-gradient); color: #030304; box-shadow: 0 10px 24px rgba(212,175,55,0.32); }
+        .menu-btn.active i { -webkit-text-fill-color: #030304; color: #030304; }
+        .menu-btn.locked { opacity: 0.36; pointer-events: none; }
+
+        /* PANELS & CARDS */
+        .panel { display: none; position: relative; overflow: hidden; background: var(--surface-soft); border-radius: 24px; padding: 22px 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.88); animation: cardGlide 0.35s ease both; }
+        .panel.active { display: block; }
+        .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+        .panel-head h1, .panel-head h2 { font-size: clamp(1.08rem, 2.5vw, 1.44rem); font-weight: 900; }
+        .panel-head p { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        @media (max-width: 920px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 620px) { .kpi-grid, .grid-2 { grid-template-columns: 1fr; } }
+
+        .card { position: relative; overflow: hidden; background: var(--card-soft); border-radius: 20px; padding: 18px 16px; box-shadow: 0 14px 32px rgba(0,0,0,0.82); }
+        .card::after { content: ''; position: absolute; top: 0; left: 0; width: 22%; height: 100%; background: linear-gradient(90deg, transparent, rgba(252,246,186,0.05), transparent); animation: softSweep 6.4s ease-in-out infinite; pointer-events: none; }
+        .kpi-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.73rem; color: var(--text-muted); margin-bottom: 6px; }
+        .kpi-num { font-size: 1.38rem; font-weight: 900; }
+        .kpi-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }
+
+        .well { background: var(--graph-well); border-radius: 18px; padding: 16px; box-shadow: inset 0 2px 14px rgba(0,0,0,0.92); }
+        .bars { height: 170px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-top: 14px; }
+        .b-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+        .b-pair { display: flex; align-items: flex-end; gap: 4px; width: 100%; max-width: 34px; height: 126px; justify-content: center; }
+        .b-inc { flex: 1; background: var(--gold-gradient); border-radius: 6px 6px 2px 2px; transition: height 0.5s ease; }
+        .b-exp { flex: 1; background: linear-gradient(180deg, #ff2a85 0%, #861445 100%); border-radius: 6px 6px 2px 2px; transition: height 0.5s ease; }
+        .b-lbl { font-size: 0.63rem; color: var(--text-muted); font-weight: 700; }
+
+        .circle-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
+        @media (max-width: 860px) { .circle-steps { grid-template-columns: repeat(2, 1fr); } }
+        .c-step { background: var(--graph-well); border-radius: 16px; padding: 14px 10px; text-align: center; box-shadow: inset 0 2px 10px rgba(0,0,0,0.9); }
+        .c-num { width: 28px; height: 28px; margin: 0 auto 8px; border-radius: 50%; background: var(--gold-gradient); color: #030304; font-size: 0.76rem; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+        .c-step h4 { font-family: var(--font-body); font-size: 0.76rem; color: var(--gold-bright); margin-bottom: 3px; }
+        .c-step p { font-size: 0.65rem; color: var(--text-muted); line-height: 1.38; }
+
+        .donut-box { display: flex; align-items: center; justify-content: space-around; gap: 14px; flex-wrap: wrap; padding: 8px 0; }
+        .donut { width: 124px; height: 124px; border-radius: 50%; background: conic-gradient(#d4af37 0% 62%, #4ade80 62% 88%, #ff2a85 88% 100%); display: flex; align-items: center; justify-content: center; }
+        .donut-in { width: 86px; height: 86px; border-radius: 50%; background: var(--graph-well); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+        .badge-gold { background: var(--gold-gradient); color: #030304; font-size: 0.64rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+        .badge-pink { background: linear-gradient(135deg, #ff2a85 0%, #ff5fa2 100%); color: #fff; font-size: 0.64rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+        .badge-green { background: rgba(74,222,128,0.16); color: var(--emerald); font-size: 0.65rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+        .badge-amber { background: rgba(251,191,36,0.16); color: var(--amber); font-size: 0.65rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+
+        .gold-btn, .ghost-btn, .danger-btn { position: relative; overflow: hidden; border-radius: 12px; padding: 10px 16px; font-family: var(--font-body); font-size: 0.77rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none; }
+        .gold-btn { background: var(--gold-gradient); color: #030304; box-shadow: 0 8px 20px rgba(212,175,55,0.26); }
+        .ghost-btn { background: var(--graph-well); color: var(--gold-bright); box-shadow: inset 0 2px 10px rgba(0,0,0,0.9); }
+        .ghost-btn.active { background: var(--gold-gradient); color: #030304; }
+        .danger-btn { background: rgba(255,42,133,0.18); color: #ff6aa8; }
+        .sm { padding: 7px 12px; font-size: 0.7rem; border-radius: 9px; }
+
+        .f-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 12px; }
+        @media (max-width: 860px) { .f-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 520px) { .f-grid { grid-template-columns: 1fr; } }
+        .f-group { display: flex; flex-direction: column; gap: 4px; }
+        .f-label { font-size: 0.7rem; font-weight: 700; color: var(--gold-bright); }
+        .f-input, .f-select { width: 100%; background: var(--graph-well); border-radius: 11px; padding: 10px 12px; color: #fff; font-family: var(--font-body); font-size: 0.78rem; box-shadow: inset 0 2px 10px rgba(0,0,0,0.92); }
+        .f-select option { background: #09090d; color: #fff; }
+
+        .t-wrap { width: 100%; overflow-x: auto; background: var(--graph-well); border-radius: 16px; padding: 10px; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.76rem; min-width: 680px; }
+        th, td { text-align: left; padding: 10px; }
+        th { color: var(--gold-bright); font-weight: 800; }
+        td { color: var(--text-muted); }
+        td strong { color: #fff; }
+
+        .att-group { display: inline-flex; gap: 5px; }
+        .att-btn { padding: 5px 10px; border-radius: 8px; font-size: 0.69rem; font-weight: 800; cursor: pointer; background: var(--card-soft); color: var(--text-muted); }
+        .att-btn.present.active { background: var(--emerald); color: #030304; }
+        .att-btn.absent.active { background: var(--pink-accent); color: #fff; }
+        .att-btn.late.active { background: var(--amber); color: #030304; }
+
+        .bottom-bar { position: fixed; bottom: 0; left: 0; width: 100%; z-index: 10001; background: rgba(6,6,11,0.97); backdrop-filter: blur(14px); display: flex; justify-content: space-between; align-items: center; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 30px rgba(0,0,0,0.94); gap: 10px; }
+        .status-txt { font-size: 0.73rem; color: var(--gold-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 20000; align-items: center; justify-content: center; padding: 16px; }
+        .modal.active { display: flex; }
+        .sheet { background: #fff; color: #111; width: 100%; max-width: 720px; border-radius: 16px; padding: 26px; }
+        .sheet table { min-width: 100%; margin-top: 12px; }
+        .sheet th, .sheet td { border: 1px solid #333 !important; color: #111 !important; padding: 7px 10px; }
+        @media print { body * { visibility: hidden; } #printModal, #printModal * { visibility: visible; } #printModal { position: absolute; inset: 0; background: #fff; } }
+    </style>
+</head>
+<body>
+
+    <div id="langPopup" class="lang-popup">
+        <div class="lang-card">
+            <h2 class="gold-text">rorraxy Model School &amp; College</h2>
+            <p>Select Language • ভাষা নির্বাচন করুন (Auto-continues in English)</p>
+            <div class="lang-row">
+                <button type="button" class="lang-btn" onclick="setLang('en', true)">English <span>Default</span></button>
+                <button type="button" class="lang-btn alt" onclick="setLang('bn', true)">বাংলা <span>বাংলায় দেখুন</span></button>
+            </div>
+            <div class="popup-bar"><div class="popup-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <header class="top-bar">
+        <div class="top-inner">
+            <a href="index.html" class="brand-link">
+                <img src="https://lh3.googleusercontent.com/d/1PD_g_agcbmm7bbJTHoOWss8YtQ17LNsb=s400" alt="rorraxy" onerror="this.src='https://placehold.co/34x34/09090d/fcf6ba?text=r'">
+                <div>
+                    <strong class="gold-text">rorraxy Office Portal</strong>
+                    <span data-i18n="topSub">School &amp; College Accounting Suite • EIIN: 134892 • College Code: 4092</span>
+                </div>
+            </a>
+            <div class="top-controls">
+                <span class="live-pill"><span class="live-dot"></span> <span id="syncText" data-i18n="liveSync">Live Encrypted Sync</span></span>
+                <div class="lang-switch">
+                    <button type="button" id="btnEn" class="active" onclick="setLang('en', true)">EN</button>
+                    <button type="button" id="btnBn" onclick="setLang('bn', true)">বাংলা</button>
+                </div>
+                <select id="roleSelect" class="role-select" onchange="setRole(this.value)">
+                    <option value="principal">Principal (Full Access)</option>
+                    <option value="accountant">Accountant (Finance &amp; Audit)</option>
+                    <option value="teacher">Teacher (Attendance &amp; Marks)</option>
+                </select>
+                <a href="index.html" class="ghost-btn sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="pubSite">Public Site</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <!-- INSTITUTIONAL SUMMARY STRIP -->
+        <div class="meta-strip">
+            <div class="meta-item"><small data-i18n="metaCampus">Campus &amp; Registry</small><strong>Rangpur • EIIN 134892</strong></div>
+            <div class="meta-item"><small data-i18n="metaSession">Academic Session</small><strong>2026–2027 (Play to HSC)</strong></div>
+            <div class="meta-item"><small data-i18n="metaPrincipal">Head of Institution</small><strong>Prof. Dr. Mahmudul Hasan</strong></div>
+            <div class="meta-item"><small data-i18n="metaAudit">Audit &amp; Closing</small><strong>FY 2026 • Balanced</strong></div>
+        </div>
+
+        <!-- 8 MENUS -->
+        <nav class="menu-nav" aria-label="Office Menus">
+            <button type="button" class="menu-btn active" data-m="m1" onclick="openPanel('m1', this)"><i class="fa-solid fa-gauge-high"></i> <span data-i18n="m1">1. Dashboard</span></button>
+            <button type="button" class="menu-btn" data-m="m2" onclick="openPanel('m2', this)"><i class="fa-solid fa-user-plus"></i> <span data-i18n="m2">2. Students &amp; Admissions</span></button>
+            <button type="button" class="menu-btn" data-m="m3" onclick="openPanel('m3', this)"><i class="fa-solid fa-clipboard-user"></i> <span data-i18n="m3">3. Attendance</span></button>
+            <button type="button" class="menu-btn" data-m="m4" onclick="openPanel('m4', this)"><i class="fa-solid fa-coins"></i> <span data-i18n="m4">4. Fees &amp; Balances</span></button>
+            <button type="button" class="menu-btn" data-m="m5" onclick="openPanel('m5', this)"><i class="fa-solid fa-scale-balanced"></i> <span data-i18n="m5">5. Accounts &amp; Audit</span></button>
+            <button type="button" class="menu-btn" data-m="m6" onclick="openPanel('m6', this)"><i class="fa-solid fa-award"></i> <span data-i18n="m6">6. Exams &amp; Results</span></button>
+            <button type="button" class="menu-btn" data-m="m7" onclick="openPanel('m7', this)"><i class="fa-solid fa-tower-broadcast"></i> <span data-i18n="m7">7. Notifications</span></button>
+            <button type="button" class="menu-btn" data-m="m8" onclick="openPanel('m8', this)"><i class="fa-solid fa-sliders"></i> <span data-i18n="m8">8. Customization &amp; Settings</span></button>
+        </nav>
+
+        <!-- 1. DASHBOARD -->
+        <section id="m1" class="panel active">
+            <div class="panel-head">
+                <div>
+                    <h1 class="gold-text" data-i18n="dTitle">1. Executive Dashboard, Live Graphs &amp; Accounting Circle</h1>
+                    <p data-i18n="dSub">Daily attendance, collections, dues, pending approvals, sync status, failed queue &amp; 30-day/weekly/yearly sheets</p>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="ghost-btn sm active" onclick="setPeriod('weekly', this)">Weekly</button>
+                    <button type="button" class="ghost-btn sm" onclick="setPeriod('monthly', this)">30 Days</button>
+                    <button type="button" class="ghost-btn sm" onclick="setPeriod('yearly', this)">Yearly</button>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="card"><div class="kpi-top"><span>Daily Attendance</span><span class="badge-green">95.4%</span></div><div class="kpi-num gold-text">2,557 / 2,680</div><div class="kpi-sub">Absent: 89 • Late: 34 • Play to HSC</div></div>
+                <div class="card"><div class="kpi-top"><span>Fee Collection</span><span class="badge-gold">Auto-Posted</span></div><div class="kpi-num gold-text" id="kpiColl">৳1,48,500</div><div class="kpi-sub">Gateway: ৳1,12,000 • Cash: ৳36,500</div></div>
+                <div class="card"><div class="kpi-top"><span>Total Dues (Auto-Due)</span><span class="badge-pink">184 Students</span></div><div class="kpi-num" style="color:var(--pink-accent);">৳3,42,800</div><div class="kpi-sub">Tuition, Session, Form &amp; Lab dues</div></div>
+                <div class="card"><div class="kpi-top"><span>Pending Approvals</span><span class="badge-amber">Review</span></div><div class="kpi-num" style="color:var(--amber);">14</div><div class="kpi-sub">Admissions: 9 • Vouchers: 3 • Results: 2</div></div>
+                <div class="card"><div class="kpi-top"><span>Sync Status</span><span class="badge-green">Balanced</span></div><div class="kpi-num" style="color:var(--emerald);">100% Live</div><div class="kpi-sub">Cash &amp; Bank ledgers reconciled</div></div>
+                <div class="card"><div class="kpi-top"><span>Failed Notifications</span><span class="badge-pink">Retry</span></div><div class="kpi-num" style="color:var(--pink-accent);" id="kpiFail">3</div><div class="kpi-sub"><button type="button" class="ghost-btn sm" onclick="openPanel('m7', document.querySelector('[data-m=m7]'))">Open Retry Queue</button></div></div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:16px;">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <h3 class="gold-text" style="font-size:0.9rem;">Real-Time Revenue vs Expense</h3>
+                        <span class="badge-gold" id="periodBadge">Weekly</span>
+                    </div>
+                    <div class="well">
+                        <div class="bars" id="barStage"></div>
+                        <div style="display:flex; justify-content:center; gap:18px; margin-top:8px; font-size:0.7rem;">
+                            <span style="color:var(--gold-bright);"><i class="fa-solid fa-square"></i> Revenue</span>
+                            <span style="color:var(--pink-accent);"><i class="fa-solid fa-square"></i> Expense</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <h3 class="gold-text" style="font-size:0.9rem;">Accounting Fund Allocation</h3>
+                        <span class="badge-green">Live</span>
+                    </div>
+                    <div class="well">
+                        <div class="donut-box">
+                            <div class="donut"><div class="donut-in"><strong class="gold-text" style="font-size:0.92rem;">৳10.15L</strong><span style="font-size:0.6rem; color:var(--text-muted);">Net Surplus</span></div></div>
+                            <div style="display:flex; flex-direction:column; gap:7px; font-size:0.74rem;">
+                                <div><span class="badge-gold">62%</span> Tuition &amp; Session Fees</div>
+                                <div><span class="badge-green">26%</span> Exam &amp; ICT Lab</div>
+                                <div><span class="badge-pink">12%</span> Payroll &amp; Utilities</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+                <h3 class="gold-text" style="font-size:0.94rem; margin-bottom:6px;">Complete Institutional Accounting Circle</h3>
+                <div class="circle-steps">
+                    <div class="c-step"><div class="c-num">1</div><h4>Billing</h4><p>Auto-due by Class, Group &amp; Session</p></div>
+                    <div class="c-step"><div class="c-num">2</div><h4>Collection</h4><p>Gateway &amp; Cash verified receipts</p></div>
+                    <div class="c-step"><div class="c-num">3</div><h4>Auto-Ledger</h4><p>Cash &amp; Bank double-entry posting</p></div>
+                    <div class="c-step"><div class="c-num">4</div><h4>Vouchers</h4><p>Payroll, ICT lab &amp; utility bills</p></div>
+                    <div class="c-step"><div class="c-num">5</div><h4>Audit Close</h4><p>Weekly, 30-day &amp; annual sheet</p></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <h3 class="gold-text" id="sheetHeading" style="font-size:0.94rem;">Financial &amp; Operations Sheet (Weekly)</h3>
+                    <button type="button" class="gold-btn sm" onclick="exportCsv()"><i class="fa-solid fa-file-excel"></i> Export .CSV</button>
+                </div>
+                <div class="t-wrap">
+                    <table>
+                        <thead><tr><th>Period</th><th>Attendance</th><th>Collection</th><th>Expense</th><th>Net Balance</th><th>Status</th></tr></thead>
+                        <tbody id="sheetBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. STUDENTS & ADMISSIONS -->
+        <section id="m2" class="panel">
+            <div class="panel-head"><div><h2 class="gold-text">2. Students &amp; Admissions</h2><p>Application verification/approval, auto ID/PIN, session-based Class/Group/Section/Roll &amp; duplicate block</p></div><span class="badge-gold">Duplicate Block ON</span></div>
+            <form class="card" style="margin-bottom:14px;" onsubmit="admitStudent(event)">
+                <div class="f-grid">
+                    <div class="f-group"><label class="f-label">Student Name</label><input id="stName" class="f-input" required placeholder="Tanjila Akter"></div>
+                    <div class="f-group"><label class="f-label">Session</label><select id="stSession" class="f-select"><option>2026</option><option>2027</option></select></div>
+                    <div class="f-group"><label class="f-label">Class / Group / Section</label><select id="stClass" class="f-select"><option>Class 10 - Science - A</option><option>Class 9 - Business - A</option><option>HSC 1st Year - Science</option></select></div>
+                    <div class="f-group"><label class="f-label">Roll</label><input id="stRoll" type="number" class="f-input" required placeholder="105"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <span id="dupMsg" style="font-size:0.74rem; color:var(--emerald);">Ready to verify unique Session + Class + Roll.</span>
+                    <button type="submit" class="gold-btn"><i class="fa-solid fa-user-check"></i> Approve &amp; Create ID/PIN</button>
+                </div>
+            </form>
+            <div class="t-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>PIN</th><th>Name</th><th>Session &amp; Class</th><th>Roll</th><th>Status</th></tr></thead>
+                    <tbody id="stBody">
+                        <tr><td><strong>2026101</strong></td><td><span class="badge-gold">4321</span></td><td>Ariful Islam</td><td>2026 • Class 10 - Science - A</td><td>101</td><td><span class="badge-green">Approved</span></td></tr>
+                        <tr><td><strong>2026102</strong></td><td><span class="badge-gold">8890</span></td><td>Nusrat Jahan</td><td>2026 • Class 10 - Science - A</td><td>102</td><td><span class="badge-green">Approved</span></td></tr>
+                        <tr><td><strong>2026103</strong></td><td><span class="badge-gold">5512</span></td><td>Samiul Karim</td><td>2026 • Class 10 - Science - A</td><td>103</td><td><span class="badge-green">Approved</span></td></tr>
+                        <tr><td><strong>2026204</strong></td><td><span class="badge-gold">7104</span></td><td>Farhana Rahman</td><td>2026 • HSC 1st Year - Science</td><td>204</td><td><span class="badge-amber">Pending Review</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. ATTENDANCE -->
+        <section id="m3" class="panel">
+            <div class="panel-head">
+                <div><h2 class="gold-text">3. One-Click Attendance</h2><p>Present / Absent / Late lock &amp; automatic one-way absentee alert on save</p></div>
+                <button type="button" class="gold-btn sm" onclick="lockAtt()"><i class="fa-solid fa-lock"></i> Lock &amp; Send Alerts</button>
+            </div>
+            <div id="attBanner" style="display:none; background:rgba(74,222,128,0.14); color:var(--emerald); padding:10px 14px; border-radius:12px; font-size:0.76rem; margin-bottom:10px;"></div>
+            <div class="t-wrap">
+                <table>
+                    <thead><tr><th>Roll</th><th>ID</th><th>Student</th><th>Guardian</th><th>Status</th></tr></thead>
+                    <tbody id="attBody">
+                        <tr data-roll="101" data-name="Ariful Islam" data-st="Present"><td><strong>101</strong></td><td>2026101</td><td>Ariful Islam</td><td>01711-XXXXXX</td><td><div class="att-group"><button type="button" class="att-btn present active" onclick="setAtt(this,'Present')">Present</button><button type="button" class="att-btn absent" onclick="setAtt(this,'Absent')">Absent</button><button type="button" class="att-btn late" onclick="setAtt(this,'Late')">Late</button></div></td></tr>
+                        <tr data-roll="102" data-name="Nusrat Jahan" data-st="Absent"><td><strong>102</strong></td><td>2026102</td><td>Nusrat Jahan</td><td>01819-XXXXXX</td><td><div class="att-group"><button type="button" class="att-btn present" onclick="setAtt(this,'Present')">Present</button><button type="button" class="att-btn absent active" onclick="setAtt(this,'Absent')">Absent</button><button type="button" class="att-btn late" onclick="setAtt(this,'Late')">Late</button></div></td></tr>
+                        <tr data-roll="103" data-name="Samiul Karim" data-st="Late"><td><strong>103</strong></td><td>2026103</td><td>Samiul Karim</td><td>01912-XXXXXX</td><td><div class="att-group"><button type="button" class="att-btn present" onclick="setAtt(this,'Present')">Present</button><button type="button" class="att-btn absent" onclick="setAtt(this,'Absent')">Absent</button><button type="button" class="att-btn late active" onclick="setAtt(this,'Late')">Late</button></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. FEES & BALANCES -->
+        <section id="m4" class="panel">
+            <div class="panel-head"><div><h2 class="gold-text">4. Fees &amp; Balances</h2><p>Tuition, session, form fill-up &amp; lab fees, auto-due, receipts, gateway reconciliation &amp; adjustment notes</p></div><span class="badge-green">Auto-Ledger</span></div>
+            <form class="card" style="margin-bottom:14px;" onsubmit="collectFee(event)">
+                <div class="f-grid">
+                    <div class="f-group"><label class="f-label">Student ID</label><input id="fId" class="f-input" value="2026102" required></div>
+                    <div class="f-group"><label class="f-label">Category</label><select id="fCat" class="f-select"><option value="1500">Tuition Fee (৳1,500)</option><option value="3000">Session &amp; Lab (৳3,000)</option><option value="2200">Form Fill-up (৳2,200)</option></select></div>
+                    <div class="f-group"><label class="f-label">Gateway</label><select id="fMode" class="f-select"><option>Cash Counter</option><option>bKash (Reconciled)</option><option>Nagad (Reconciled)</option></select></div>
+                    <div class="f-group"><label class="f-label">Adjustment Note</label><input id="fNote" class="f-input" placeholder="Waiver / Note"></div>
+                </div>
+                <button type="submit" class="gold-btn"><i class="fa-solid fa-receipt"></i> Issue Receipt &amp; Post</button>
+            </form>
+            <div class="t-wrap">
+                <table>
+                    <thead><tr><th>Receipt</th><th>ID</th><th>Category</th><th>Amount</th><th>Mode</th><th>Note</th><th>Print</th></tr></thead>
+                    <tbody id="feeBody">
+                        <tr><td><strong>#RX-9042</strong></td><td>2026101</td><td>Session &amp; Lab</td><td style="color:var(--emerald);">৳3,000</td><td>bKash</td><td>Full Paid</td><td><button type="button" class="ghost-btn sm" onclick="printDoc('Receipt #RX-9042','Student 2026101 • Session & Lab • ৳3,000')">Print</button></td></tr>
+                        <tr><td><strong>#RX-9041</strong></td><td>2026103</td><td>Tuition Fee</td><td style="color:var(--emerald);">৳1,500</td><td>Cash Counter</td><td>Regular</td><td><button type="button" class="ghost-btn sm" onclick="printDoc('Receipt #RX-9041','Student 2026103 • Tuition Fee • ৳1,500')">Print</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. ACCOUNTS & AUDIT -->
+        <section id="m5" class="panel">
+            <div class="panel-head"><div><h2 class="gold-text">5. Accounts &amp; Audit</h2><p>Auto-posted cash/bank ledger, expense vouchers, monthly closing &amp; audit report</p></div><button type="button" class="gold-btn sm" onclick="setStatus('Monthly closing audited and balanced for FY 2026.')">Monthly Closing</button></div>
+            <div class="kpi-grid">
+                <div class="card"><div class="kpi-top"><span>Cash Ledger</span><span class="badge-green">Debit</span></div><div class="kpi-num gold-text" id="cashVal">৳1,85,000</div></div>
+                <div class="card"><div class="kpi-top"><span>Bank Ledger</span><span class="badge-gold">Bank</span></div><div class="kpi-num gold-text" id="bankVal">৳12,40,500</div></div>
+                <div class="card"><div class="kpi-top"><span>Expense Vouchers</span><span class="badge-pink">Credit</span></div><div class="kpi-num" style="color:var(--pink-accent);" id="expVal">৳4,10,000</div></div>
+            </div>
+            <form class="card" style="margin-bottom:14px;" onsubmit="addVoucher(event)">
+                <div class="f-grid">
+                    <div class="f-group"><label class="f-label">Head</label><select id="vHead" class="f-select"><option>Faculty Payroll</option><option>ICT Lab</option><option>Utilities</option></select></div>
+                    <div class="f-group"><label class="f-label">Amount (৳)</label><input id="vAmt" type="number" class="f-input" required placeholder="5000"></div>
+                    <div class="f-group"><label class="f-label">Ledger</label><select id="vSrc" class="f-select"><option value="Cash">Cash</option><option value="Bank">Bank</option></select></div>
+                    <div class="f-group"><label class="f-label">Reference</label><input id="vDesc" class="f-input" required placeholder="Voucher memo"></div>
+                </div>
+                <button type="submit" class="gold-btn"><i class="fa-solid fa-file-invoice-dollar"></i> Post Voucher</button>
+            </form>
+            <div class="t-wrap"><table><thead><tr><th>Ref</th><th>Ledger</th><th>Details</th><th>Amount</th></tr></thead><tbody id="glBody"><tr><td><strong>#RX-9042</strong></td><td>Bank</td><td>Auto-posted fee receipt</td><td style="color:var(--emerald);">+৳3,000</td></tr><tr><td><strong>#VCH-309</strong></td><td>Cash</td><td>ICT Lab Networking &amp; Router</td><td style="color:var(--pink-accent);">-৳12,500</td></tr></tbody></table></div>
+        </section>
+
+        <!-- 6. EXAMS & RESULTS -->
+        <section id="m6" class="panel">
+            <div class="panel-head">
+                <div><h2 class="gold-text">6. Exams &amp; Results (GPA 5.00)</h2><p>Subject-code marks, compulsory/optional rule, lock/publish &amp; printable marksheet</p></div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="ghost-btn sm" onclick="printMarksheet()"><i class="fa-solid fa-print"></i> Marksheet</button>
+                    <button type="button" class="gold-btn sm" onclick="lockResult()"><i class="fa-solid fa-lock"></i> Lock &amp; Publish</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="f-grid">
+                    <div class="f-group"><label class="f-label">101 Bangla</label><input id="gBn" type="number" class="f-input" value="86" oninput="calcGpa()"></div>
+                    <div class="f-group"><label class="f-label">107 English</label><input id="gEn" type="number" class="f-input" value="89" oninput="calcGpa()"></div>
+                    <div class="f-group"><label class="f-label">154 ICT</label><input id="gIct" type="number" class="f-input" value="95" oninput="calcGpa()"></div>
+                    <div class="f-group"><label class="f-label">126 Optional (4th)</label><input id="gOpt" type="number" class="f-input" value="88" oninput="calcGpa()"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.84rem;">
+                    <strong id="gpaOut" style="color:var(--emerald);">GPA 5.00 (A+)</strong>
+                    <span id="resState" style="color:var(--amber);">Draft</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. NOTIFICATIONS & UPLOADS -->
+        <section id="m7" class="panel">
+            <div class="panel-head"><div><h2 class="gold-text">7. Notifications &amp; Front-End Uploads</h2><p>One-way bilingual broadcast (EN ↔ বাংলা), filters, delivery log, retry queue &amp; teacher sheet upload</p></div><button type="button" class="danger-btn sm" onclick="retryQueue()">Retry Failed (3)</button></div>
+            <form class="card" style="margin-bottom:14px;" onsubmit="sendNotif(event)">
+                <div class="f-grid" style="grid-template-columns:1fr 2fr 1fr;">
+                    <div class="f-group"><label class="f-label">Category</label><select id="nCat" class="f-select"><option>All</option><option>Class</option><option>Group</option><option>Defaulters</option></select></div>
+                    <div class="f-group"><label class="f-label">Notice (EN or বাংলা — Auto-Converted)</label><input id="nMsg" class="f-input" required placeholder="Exam fee deadline 10 Jan"></div>
+                    <div class="f-group"><label class="f-label">&nbsp;</label><button type="submit" class="gold-btn">Broadcast</button></div>
+                </div>
+            </form>
+            <form class="card" style="margin-bottom:14px;" onsubmit="uploadSheet(event)">
+                <div class="f-grid">
+                    <div class="f-group"><label class="f-label">Sheet / Syllabus Title</label><input id="upTitle" class="f-input" required placeholder="HSC ICT Logic Gate Sheet"></div>
+                    <div class="f-group"><label class="f-label">Class</label><select id="upClass" class="f-select"><option>HSC 1st &amp; 2nd Year</option><option>Class 9 - 10</option><option>Class 6 - 8</option></select></div>
+                    <div class="f-group"><label class="f-label">Teacher</label><input id="upAuthor" class="f-input" value="Md. Tanvir Ahmed" required></div>
+                    <div class="f-group"><label class="f-label">&nbsp;</label><button type="submit" class="gold-btn">Publish Sheet</button></div>
+                </div>
+            </form>
+            <div class="t-wrap"><table><thead><tr><th>Category</th><th>Bilingual Message / Sheet</th><th>Delivery</th><th>Status</th></tr></thead><tbody id="nBody"><tr class="fail-row"><td>Defaulters</td><td>EN: Fee reminder • BN: বকেয়া ফি পরিশোধের অনুরোধ</td><td>181/184</td><td><span class="badge-pink">3 Failed</span></td></tr></tbody></table></div>
+        </section>
+
+        <!-- 8. CUSTOMIZATION & SETTINGS -->
+        <section id="m8" class="panel">
+            <div class="panel-head"><div><h2 class="gold-text">8. Customization &amp; Settings</h2><p>Role permissions, faculty/staff, letterhead/seal, backup &amp; live site settings</p></div><button type="button" class="gold-btn sm" onclick="backupJson()"><i class="fa-solid fa-download"></i> Backup .JSON</button></div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="f-group" style="margin-bottom:8px;"><label class="f-label">Letterhead Title</label><input id="cfgTitle" class="f-input" value="rorraxy Model School & College"></div>
+                    <div class="f-group" style="margin-bottom:10px;"><label class="f-label">Seal &amp; Principal</label><input id="cfgSeal" class="f-input" value="Prof. Dr. Mahmudul Hasan — Principal"></div>
+                    <button type="button" class="gold-btn" onclick="setStatus('Official letterhead & seal saved.')">Save Settings</button>
+                </div>
+                <div class="card">
+                    <h3 class="gold-text" style="font-size:0.9rem; margin-bottom:8px;">Staff &amp; Permissions</h3>
+                    <p style="font-size:0.78rem; color:var(--text-muted); line-height:1.7;">• Principal: All 8 Menus<br>• Accountant: Dashboard, Fees, Accounts, Notifications<br>• Teacher: Dashboard, Attendance, Exams, Notifications</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="bottom-bar">
+        <div class="status-txt" id="statusBar">rorraxy Official Office Portal • Default: English (Toggle EN/বাংলা anytime)</div>
+        <button type="button" class="gold-btn sm" onclick="setStatus('All records synced.')"><i class="fa-solid fa-check"></i> Sync</button>
+    </div>
+
+    <div id="printModal" class="modal">
+        <div class="sheet">
+            <h2 id="prTitle" style="text-align:center;">rorraxy Model School &amp; College</h2>
+            <p id="prBody" style="margin-top:14px; font-size:0.9rem;"></p>
+            <div style="display:flex; justify-content:space-between; margin-top:26px; font-size:0.8rem;"><span>Official Seal</span><span id="prSeal">Principal</span></div>
+            <div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
+                <button type="button" class="ghost-btn sm" onclick="document.getElementById('printModal').classList.remove('active')">Close</button>
+                <button type="button" class="gold-btn sm" onclick="window.print()">Print</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cash = 185000, bank = 1240500, exp = 410000, coll = 148500, locked = false;
+        const bnMap = {
+            topSub: "অফিশিয়াল ব্যাক-অফিস ও অ্যাকাউন্টিং সিস্টেম • EIIN: 134892 • কলেজ কোড: 4092",
+            liveSync: "লাইভ এনক্রিপ্টেড সিঙ্ক", pubSite: "পাবলিক সাইট",
+            metaCampus: "ক্যাম্পাস ও রেজিস্ট্রি", metaSession: "শিক্ষাবর্ষ", metaPrincipal: "প্রতিষ্ঠান প্রধান", metaAudit: "অডিট ও ক্লোজিং",
+            m1: "১. ড্যাশবোর্ড", m2: "২. ভর্তি ও শিক্ষার্থী", m3: "৩. উপস্থিতি", m4: "৪. ফি ও ব্যালেন্স",
+            m5: "৫. অ্যাকাউন্টস ও অডিট", m6: "৬. পরীক্ষা ও রেজাল্ট", m7: "৭. নোটিফিকেশন", m8: "৮. সেটিংস",
+            dTitle: "১. এক্সিকিউটিভ ড্যাশবোর্ড, গ্রাফ ও অ্যাকাউন্টিং সার্কেল",
+            dSub: "দৈনিক উপস্থিতি, কালেকশন, বকেয়া, রিয়েল-টাইম গ্রাফ ও সাপ্তাহিক/৩০-দিন/বাৎসরিক শিট"
+        };
+        const enMap = {};
+        document.querySelectorAll('[data-i18n]').forEach(el => enMap[el.dataset.i18n] = el.textContent);
+
+        function setLang(lang, hidePop) {
+            const isBn = lang === 'bn';
+            document.documentElement.lang = isBn ? 'bn' : 'en';
+            document.getElementById('btnEn').classList.toggle('active', !isBn);
+            document.getElementById('btnBn').classList.toggle('active', isBn);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.dataset.i18n;
+                el.textContent = isBn ? (bnMap[k] || enMap[k]) : enMap[k];
+            });
+            if (hidePop) document.getElementById('langPopup').classList.add('hidden');
+        }
+
+        const sheets = {
+            weekly: { badge: 'Weekly', title: 'Financial & Operations Sheet (Weekly)', bars: [['Sun',78,30],['Mon',88,26],['Tue',66,38],['Wed',92,34],['Thu',96,42],['Online',85,20]], rows: [['Week 1','95.8%','৳4,85,000','৳1,12,000','৳3,73,000','Verified'],['Week 4','95.4%','৳6,12,500','৳94,500','৳5,18,000','Live']] },
+            monthly: { badge: '30 Days', title: 'Financial & Operations Sheet (30-Day)', bars: [['Wk 1',76,34],['Wk 2',85,29],['Wk 3',70,36],['Wk 4',94,32]], rows: [['Tuition Ledger','95.5%','৳12,60,000','৳2,40,000','৳10,20,000','Reconciled'],['Session & Lab','96.2%','৳5,35,000','৳1,10,000','৳4,25,000','Reconciled']] },
+            yearly: { badge: 'Yearly', title: 'Annual Accounting Sheet (2026)', bars: [['Q1',88,42],['Q2',79,45],['Q3',85,40],['Q4',98,48]], rows: [['FY 2026 Total','95.9%','৳2,53,25,000','৳1,11,20,000','৳1,42,05,000','Audited']] }
+        };
+
+        function setPeriod(p, btn) {
+            document.querySelectorAll('#m1 .ghost-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const d = sheets[p];
+            document.getElementById('periodBadge').textContent = d.badge;
+            document.getElementById('sheetHeading').textContent = d.title;
+            document.getElementById('barStage').innerHTML = d.bars.map(x => `<div class="b-col"><div class="b-pair"><div class="b-inc" style="height:${x[1]}%"></div><div class="b-exp" style="height:${x[2]}%"></div></div><span class="b-lbl">${x[0]}</span></div>`).join('');
+            document.getElementById('sheetBody').innerHTML = d.rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td style="color:var(--emerald);">${r[2]}</td><td style="color:var(--pink-accent);">${r[3]}</td><td class="gold-text"><strong>${r[4]}</strong></td><td><span class="badge-green">${r[5]}</span></td></tr>`).join('');
+        }
+
+        function openPanel(id, btn) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+        function setRole(role) {
+            const allow = { principal: ['m1','m2','m3','m4','m5','m6','m7','m8'], accountant: ['m1','m4','m5','m7'], teacher: ['m1','m3','m6','m7'] };
+            document.querySelectorAll('.menu-btn').forEach(b => b.classList.toggle('locked', !allow[role].includes(b.dataset.m)));
+            openPanel('m1', document.querySelector('[data-m=m1]'));
+        }
+        function setStatus(t) { document.getElementById('statusBar').textContent = t; }
+
+        function admitStudent(e) {
+            e.preventDefault();
+            const name = stName.value.trim(), ses = stSession.value, cls = stClass.value, roll = stRoll.value.trim();
+            const dup = Array.from(stBody.querySelectorAll('tr')).some(r => r.children[3].textContent.includes(ses+' • '+cls) && r.children[4].textContent.trim() === roll);
+            if (dup) { dupMsg.style.color = 'var(--pink-accent)'; dupMsg.textContent = 'Duplicate roll blocked!'; return; }
+            const id = ses + Math.floor(100+Math.random()*899), pin = Math.floor(1000+Math.random()*9000);
+            stBody.insertAdjacentHTML('afterbegin', `<tr><td><strong>${id}</strong></td><td><span class="badge-gold">${pin}</span></td><td>${name}</td><td>${ses} • ${cls}</td><td>${roll}</td><td><span class="badge-green">Approved</span></td></tr>`);
+            dupMsg.style.color = 'var(--emerald)'; dupMsg.textContent = `Approved: ID ${id}, PIN ${pin}`; e.target.reset();
+        }
+        function setAtt(btn, s) { const r = btn.closest('tr'); r.dataset.st = s; r.querySelectorAll('.att-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+        function lockAtt() {
+            const abs = Array.from(attBody.querySelectorAll('tr')).filter(r => r.dataset.st === 'Absent').map(r => r.dataset.name);
+            attBanner.style.display = 'block'; attBanner.textContent = `Locked! Auto one-way alerts sent for ${abs.length} absent student(s): ${abs.join(', ') || 'None'}.`;
+        }
+        function collectFee(e) {
+            e.preventDefault();
+            const id = fId.value.trim(), amt = +fCat.value, cat = fCat.options[fCat.selectedIndex].text.split(' (')[0], mode = fMode.value, note = fNote.value || 'Standard';
+            const rec = '#RX-' + Math.floor(9043+Math.random()*900);
+            feeBody.insertAdjacentHTML('afterbegin', `<tr><td><strong>${rec}</strong></td><td>${id}</td><td>${cat}</td><td style="color:var(--emerald);">৳${amt.toLocaleString()}</td><td>${mode}</td><td>${note}</td><td><button type="button" class="ghost-btn sm" onclick="printDoc('Receipt ${rec}','${id} • ${cat} • ৳${amt.toLocaleString()}')">Print</button></td></tr>`);
+            if (mode.includes('Cash')) cash += amt; else bank += amt;
+            coll += amt; updateFin();
+            glBody.insertAdjacentHTML('afterbegin', `<tr><td><strong>${rec}</strong></td><td>${mode.includes('Cash')?'Cash':'Bank'}</td><td>${cat}</td><td style="color:var(--emerald);">+৳${amt.toLocaleString()}</td></tr>`);
+        }
+        function addVoucher(e) {
+            e.preventDefault();
+            const amt = +vAmt.value, src = vSrc.value, vch = '#VCH-' + Math.floor(310+Math.random()*600);
+            if (src === 'Cash') cash -= amt; else bank -= amt; exp += amt; updateFin();
+            glBody.insertAdjacentHTML('afterbegin', `<tr><td><strong>${vch}</strong></td><td>${src}</td><td>${vHead.value} — ${vDesc.value}</td><td style="color:var(--pink-accent);">-৳${amt.toLocaleString()}</td></tr>`);
+            e.target.reset();
+        }
+        function updateFin() { cashVal.textContent='৳'+cash.toLocaleString(); bankVal.textContent='৳'+bank.toLocaleString(); expVal.textContent='৳'+exp.toLocaleString(); kpiColl.textContent='৳'+coll.toLocaleString(); }
+        function pt(m){ return m>=80?5:m>=70?4:m>=60?3.5:m>=50?3:m>=40?2:m>=33?1:0; }
+        function calcGpa() {
+            if (locked) return;
+            const c = [pt(+gBn.value), pt(+gEn.value), pt(+gIct.value)];
+            if (c.includes(0)) { gpaOut.style.color='var(--pink-accent)'; gpaOut.textContent='GPA 0.00 (F)'; return; }
+            const bonus = Math.max(0, pt(+gOpt.value)-2);
+            const gpa = Math.min(5, (c.reduce((a,b)=>a+b,0)+bonus)/3).toFixed(2);
+            gpaOut.style.color='var(--emerald)'; gpaOut.textContent=`GPA ${gpa} (${gpa>=5?'A+':'Passed'})`;
+        }
+        function lockResult() { locked = true; ['gBn','gEn','gIct','gOpt'].forEach(id => document.getElementById(id).readOnly = true); resState.style.color='var(--emerald)'; resState.textContent='Locked & Published'; }
+        function printDoc(title, body) { prTitle.textContent = cfgTitle.value; prBody.textContent = title + ' — ' + body; prSeal.textContent = cfgSeal.value; printModal.classList.add('active'); }
+        function printMarksheet() { printDoc('Academic Marksheet', gpaOut.textContent + ` • Bangla ${gBn.value}, English ${gEn.value}, ICT ${gIct.value}, Optional ${gOpt.value}`); }
+        function sendNotif(e) {
+            e.preventDefault();
+            const raw = nMsg.value.trim(), isBn = /[\u0980-\u09FF]/.test(raw);
+            const dual = isBn ? `BN: ${raw} • EN: ${raw}` : `EN: ${raw} • BN (Auto): ${raw}`;
+            nBody.insertAdjacentHTML('afterbegin', `<tr><td>${nCat.value}</td><td>${dual}</td><td>100%</td><td><span class="badge-green">Sent</span></td></tr>`);
+            e.target.reset();
+        }
+        function uploadSheet(e) {
+            e.preventDefault();
+            nBody.insertAdjacentHTML('afterbegin', `<tr><td>Teacher Sheet</td><td><strong>${upTitle.value}</strong> (${upClass.value}) — ${upAuthor.value}</td><td>Public Hub</td><td><span class="badge-gold">Published</span></td></tr>`);
+            e.target.reset();
+        }
+        function retryQueue() { document.querySelectorAll('.fail-row').forEach(r => { r.children[2].textContent='184/184'; r.children[3].innerHTML='<span class="badge-green">Recovered</span>'; }); kpiFail.textContent='0'; }
+        function exportCsv() {
+            const rows = [['Period','Attendance','Collection','Expense','Net','Status'], ...Array.from(sheetBody.querySelectorAll('tr')).map(tr=>Array.from(tr.children).map(td=>td.textContent.trim()))];
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'})); a.download='rorraxy-sheet.csv'; a.click();
+        }
+        function backupJson() {
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({title:cfgTitle.value,cash,bank,exp},null,2)],{type:'application/json'})); a.download='rorraxy-office-backup.json'; a.click();
+        }
+        window.addEventListener('DOMContentLoaded', () => { setPeriod('weekly', document.querySelector('#m1 .ghost-btn')); setTimeout(() => langPopup.classList.add('hidden'), 6000); });
+    </script>
+</body>
+</html>
